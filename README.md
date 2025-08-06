@@ -10,10 +10,11 @@
 8. [Sistema de tipos e Constantes](#sistema-de-tipos-e-constantes)
 9. [Arrays](#arrays)
 10. [Slices](#slices)
-11. [Loops](#loops)
-12. [Condicionais IFs](#condicionais-ifs)
-13. [Switches](#switches)
-14. [Defer](#defer)
+11. [Mapas](#mapas)
+12. [Loops](#loops)
+13. [Condicionais IFs](#condicionais-ifs)
+14. [Switch](#switch)
+15. [Defer](#defer)
 
 ## Processo de compilação
 
@@ -393,6 +394,114 @@ panic: runtime error: index out of range [10] with length 10
 A função append sempre que precisa realocar o slice ele dobra a capacidade do slice
 Todas as vezes que aumenta o tamanho do slice uma locacação de memória é feita. Para evitar este problema é possivel pré alicar em memória
 
+## Mapas
+
+- Mapas são coleções desordenadas de pares chave:valor.
+- A declaração é feita com a palavra-chave map[TipoDaChave]TipoDoValor.
+- A chave precisa ser de um tipo comparável (como string, int, bool, etc).
+
+```go
+
+package main
+
+import "fmt"
+
+func main() {
+	m := make(map[string]string)
+	m["Fulano"] = "tal"
+
+	valor := m["tal"]
+	fmt.Println(m)
+
+}
+```
+
+Acessando valores e verificando existência
+
+```go
+
+package main
+
+import "fmt"
+
+func main() {
+	m := make(map[string]string)
+	m["Fulano"] = "tal"
+
+	valor, ok := m["Fulano"]
+	fmt.Println(m)
+
+}
+
+```
+
+Utilizando `delete`
+
+```go
+
+package main
+
+import "fmt"
+
+func main() {
+	m := make(map[string]string)
+	m["Pedro"] = "Pessoa"
+
+	valor := m["Pedro"]
+
+	delete(m, ["Pedro"])
+	fmt.Println(m)
+
+}
+
+```
+
+Utilizando `clear`
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	var f float64
+	f := math.NaN()
+
+	f2 := math.NaN()
+
+	m:= map[float64]string{
+		f: "Pedro",
+		f2: "Pessoa"
+	}
+
+	valor, ok := m[f]
+
+	clear(valor)
+
+	fmt.Println(m)
+}
+```
+
+Interando sobre um mapa
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	m:= map[string]string{
+		"Pedro": "Pessoa",
+		"Joaoqui": "Pedro"
+	}
+
+	for k, v := range m {
+		fmt.Println(k, v)
+	}
+}
+
+```
+
 ## Loops
 
 Os Loops permitem interar sobre um valor, em Go podemos utilizar a palavra `for`
@@ -474,7 +583,7 @@ func main () {
 
 ```
 
-## Switches
+## Switch
 
 Switch Statements em Go são uma forma concisa de substituir vários if-elses. Em Go, apenas o caso selecionado é executado, sem a necessidade de colocar break no final de cada caso.
 
@@ -526,7 +635,7 @@ func main() {
 	defer fmt.Println("world")
 
 	fmt.Println("hello")
-	fmt.Println(obterValorAprovado(5000)
+	fmt.Println(obterValorAprovado(5000))
 }
 
 ```

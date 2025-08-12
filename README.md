@@ -98,16 +98,6 @@ func closure () func () {
 
 }
 
-func contador () func () {
-	result := 0
-
-	return func() {
-		result++
-		fmt.Println(result)
-	}
-}
-
-
 func main () {
 
 	x := 20
@@ -116,14 +106,10 @@ func main () {
 	imprimirX := closure()
 
 	imprimirX()
-
-	conta := contador()
-
-	conta() // imprime: 1
-	conta() // imprime: 2
-	conta()
-
 }
+
+//output: 20
+//output: 10
 ```
 
 ## Packages

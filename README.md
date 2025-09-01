@@ -15,6 +15,9 @@
 13. [Condicionais IFs](#condicionais-ifs)
 14. [Switch](#switch)
 15. [Defer](#defer)
+16. [Concorrência vs Paralelismo](#concorrencia-vs-paralelismo)
+17. [Goroutines](#goroutines)
+
 
 ## Processo de compilação
 
@@ -625,3 +628,49 @@ func main() {
 }
 
 ```
+
+## Concorrencia vs Paralelismo
+
+- **Concorrência**: capacidade de lidar com múltiplas tarefas ao mesmo tempo (intercalando execução).
+      
+- **Paralelismo**: execução real de várias tarefas simultâneas em múltiplos núcleos de CPU.
+
+
+## Goroutines
+
+- São **funções leves** que rodam de forma concorrente.
+- Criadas com a palavra-chave `go`.
+- São muito mais leves que threads tradicionais.
+- Sempre introduzem **concorrência**; podem trazer **paralelismo** se o 		        hardware/runtime permitir.
+
+```go
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func diga(msg string) {
+	for i := 1; i <= 3; i++ {
+		fmt.Println(msg, "→", i)
+		time.Sleep(time.Second)
+	}
+}
+
+func main() {
+	go diga("Olá de uma goroutine") // roda concorrente
+	diga("Olá da função main")      // roda na main
+}
+
+//output
+
+Olá da função main → 1
+Olá de uma goroutine → 1
+Olá da função main → 2
+Olá de uma goroutine → 2
+
+
+```
+
+
